@@ -1,6 +1,6 @@
-# demo-project
+# deproteo-protein-design-llm-diffusion
 
-A brief description of the project. Explain what it does and who it's for.
+DeProteo: A Modular Framework for Protein Design Using Large Language Models and Diffusion Models
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
