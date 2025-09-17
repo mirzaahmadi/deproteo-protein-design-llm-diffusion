@@ -9,7 +9,7 @@ Thank you for your interest in contributing to `deproteo-protein-design-llm-diff
 2. **Clone your fork**: Clone your forked repository to your local development environment.
 
     ```bash
-    git clone https://github.com/deproteo-protein-design-llm-diffusion/deproteo-protein-design-llm-diffusion.git
+    git clone https://github.com/hackbio-ca/deproteo-protein-design-llm-diffusion.git
     ```
 
 3. **Create a new branch**: Create a new branch for your changes. Use a descriptive branch name that indicates the work you are doing.
