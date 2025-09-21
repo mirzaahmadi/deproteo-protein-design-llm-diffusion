@@ -27,7 +27,9 @@ cd deproteo-protein-design-llm-diffusion
 ````
 
 # Install Python Dependencies
+```python
 pip install numpy matplotlib pymol parse_pdb get_ca
+````
 
 ## Usage
 
