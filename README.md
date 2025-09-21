@@ -6,56 +6,68 @@ DeProteo: A Modular Framework for Protein Design Using Large Language Models and
 
 ## Abstract
 
-A concise summary of the project's goals, the problem it addresses, and its intended audience. This section can include potential use cases and key features.
+DeProteo is an interactive platform that leverages large language models (LLMs) and diffusion-based generative models to assist in protein design. It allows users to generate novel protein sequences and structures, evaluate them against design metrics, and visualize protein interfaces. Our framework combines LLM-based sequence design, RFdiffusion structure generation, and automated evaluation pipelines to streamline protein engineering. DeProteo is intended for computational biologists, bioinformaticians, and protein engineers aiming to accelerate protein design and validation.  
 
+**Key Features** 
+
+- LLM-driven protein sequence generation  
+- RFdiffusion-based structure modeling  
+- Interface evaluation metrics including chain contacts, secondary structure, and residue interactions  
+- Modular pipeline for sequence-to-structure design  
+- Easy integration with existing protein datasets and PDB files
+  
 ## Installation
 
-Provide instructions on how to install and set up the project, such as installing dependencies and preparing the environment.
+To set up DeProteo, clone this repository and install the required dependencies:
 
 ```bash
-# Example command to install dependencies (Python)
-pip install project-dependencies
+# Clone the repository
+git clone https://github.com/yourusername/deproteo-protein-design-llm-diffusion.git
+cd deproteo-protein-design-llm-diffusion
+````
 
-# Example command to install dependencies (R)
-install.packages("project-dependencies")
-```
-
-## Quick Start
-
-Provide a basic usage example or minimal code snippet that demonstrates how to use the project.
-
-```python
-# Example usage (Python)
-import my_project
-
-demo = my_project.example_function()
-print(demo)
-```
-```r
-# Example usage (R)
-library(my_project)
-
-demo <- example_function()
-print(demo)
-```
+# Install Python Dependencies
+pip install numpy matplotlib pymol parse_pdb get_ca
 
 ## Usage
 
-Add detailed information and examples on how to use the project, covering its major features and functions.
+## Quick Start
+
+A basic usage example with DeProteo is straightforward. Users simply launch the Gradio interface for the LLM—currently via the terminal—and provide a valid design prompt. Once the prompt is submitted, the process is fully automated: DeProteo will handle sequence generation, structure prediction, and evaluation, producing downloadable output files for downstream use.
 
 ```python
-# More usage examples (Python)
-import my_project
+import os, time, subprocess, re
 
-demo = my_project.advanced_function(parameter1='value1')
-print(demo)
-```
-```r
-# More usage examples (R)
-library(demoProject)
+# Ensure output folder exists
+os.makedirs("/content/outputs", exist_ok=True)
 
-demo <- advanced_function(parameter1 = "value1")
-print(demo)
+# Start the Gradio app in the background and log its output
+p = subprocess.Popen(
+    ["python", "-u", "llm.py"],
+    stdout=open("llm.log", "w"),
+    stderr=subprocess.STDOUT,
+)
+
+# (Optional) Print the public Gradio URL once it appears in the log
+for _ in range(120):
+    if os.path.exists("llm.log"):
+        txt = open("llm.log").read()
+        m = re.search(r"https?://[^\s]*gradio.live", txt)
+        if m:
+            print("Gradio URL:", m.group(0))
+            break
+    time.sleep(1)
+
+# Wait until the LLM saves the configuration file
+json_path = "/content/outputs/latest_config.json"
+print("Waiting for", json_path)
+while not os.path.exists(json_path):
+    time.sleep(1)
+
+# Automatically run downstream steps
+load_parameters_and_produce_2D(json_path)
+produce_3d(json_path)
+
 ```
 
 ## Contribute
@@ -69,3 +81,11 @@ If you have any issues or need help, please open an [issue](https://github.com/h
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+## References
+
+We built DeProteo using and extending workflows from:
+
+- [RFdiffusion GitHub](https://github.com/RosettaCommons/RFdiffusion) – Core diffusion-based protein structure generation tools.  
+- [ColabDesign RFdiffusion Colab Notebook](https://colab.research.google.com/github/sokrypton/ColabDesign/blob/v1.1.1/rf/examples/diffusion.ipynb) – Interactive Colab workflow for sequence-to-structure design.
+
