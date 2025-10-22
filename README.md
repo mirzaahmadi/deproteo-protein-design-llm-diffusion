@@ -22,7 +22,7 @@ To set up DeProteo, clone this repository and install the required dependencies:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/deproteo-protein-design-llm-diffusion.git
+git clone https://github.com/mirzaahmadi/deproteo-protein-design-llm-diffusion.git
 cd deproteo-protein-design-llm-diffusion
 ````
 
